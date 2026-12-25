@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4e79">
+  <title>Oral Practice — HKU Multi-faceted Excellence</title>
+  <meta name="description" content="A simple three-minute speaking simulator with 102 questions, a disappearing prompt, two-minute recording and IELTS-style feedback.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f4e79'/%3E%3Cpath d='M18 42V22M26 46V18M34 40V24M42 44V20' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body data-view="landing">
+  <header class="site-header">
+    <a class="brand" href="#" id="brandHome" aria-label="Oral Practice home">
+      <span class="brand-mark" aria-hidden="true">OL</span>
+      <span class="brand-copy"><strong>Oral Practice</strong><small>HKU Multi-faceted Excellence</small></span>
+    </a>
+    <div class="header-actions">
+      <span class="header-count">102 questions</span>
+      <a class="header-link" href="#how">How it works</a>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Landing -->
+    <section class="view" id="viewLanding">
+      <div class="container">
+        <section class="landing-grid">
+          <div class="landing-copy">
+            <p class="eyebrow">HKU Multi-faceted Excellence · speaking practice</p>
+            <h1>Practice speaking<br>with a timer.</h1>
+            <p class="lede">One minute to prepare. Two minutes to answer. The question disappears when the recording starts.</p>
+            <div class="button-row">
+              <button class="button button-primary" type="button" data-start-mode="easy">Start easy <span aria-hidden="true">→</span></button>
+              <button class="button button-secondary" type="button" data-start-mode="hard">Start hard</button>
+            </div>
+            <ul class="plain-list">
+              <li>102 questions: 51 easy, 51 hard</li>
+              <li>IELTS four-criteria feedback</li>
+              <li>Raw recording and audio download</li>
+            </ul>
+          </div>
+
+          <aside class="panel" aria-labelledby="levelTitle">
+            <h2 id="levelTitle">Choose difficulty</h2>
+            <p class="panel-note">Each question is randomly selected. You can stop and restart at any time.</p>
+
+            <button class="level-card" type="button" data-start-mode="easy">
+              <span class="level-head"><strong>Easy</strong><span>51 questions</span></span>
+              <span class="level-desc">Everyday, personal and concrete topics. A good place to build the habit.</span>
+              <span class="level-tags">Opinion · Education · Technology</span>
+            </button>
+
+            <button class="level-card" type="button" data-start-mode="hard">
+              <span class="level-head"><strong>Hard</strong><span>51 questions</span></span>
+              <span class="level-desc">Policy, ethics and abstract arguments. For longer, more demanding answers.</span>
+              <span class="level-tags">Ethics · Policy · Global affairs</span>
+            </button>
+
+            <div class="last-session" id="lastSession" hidden>
+              <div>
+                <span class="small-label">Last session</span>
+                <strong id="lastSessionTitle">Easy · 0.0</strong>
+                <small id="lastSessionMeta"></small>
+              </div>
+              <span class="last-score" id="lastSessionScore">0.0</span>
+            </div>
+          </aside>
+        </section>
+
+        <section class="how" id="how" aria-labelledby="howTitle">
+          <h2 id="howTitle">How it works</h2>
+          <div class="how-grid">
+            <article>
+              <span class="number">01</span>
+              <h3>Prepare · 60 seconds</h3>
+              <p>The question is shown on screen. Plan a position, two reasons and one example.</p>
+            </article>
+            <article>
+              <span class="number">02</span>
+              <h3>Speak · 2 minutes</h3>
+              <p>The question disappears, a short countdown begins, and recording starts automatically. Speak to the empty screen.</p>
+            </article>
+            <article>
+              <span class="number">03</span>
+              <h3>Review · immediately</h3>
+              <p>See the transcript, four IELTS-style scores, comments and your downloadable recording.</p>
+            </article>
+          </div>
+          <p class="how-note">The recording is not trimmed. Pauses and thinking sounds such as “um” and “ah” remain in the audio and are part of the fluency assessment.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- Session -->
+    <section class="view" id="viewSession" hidden>
+      <div class="container session-container">
+        <div class="session-top">
+          <button class="text-button" type="button" id="exitSession"><span aria-hidden="true">←</span> Back</button>
+          <ol class="step-track" aria-label="Session stages">
+            <li data-step="prep"><span>01</span> Prepare</li>
+            <li data-step="record"><span>02</span> Speak</li>
+            <li data-step="review"><span>03</span> Review</li>
+          </ol>
+          <div class="session-meta">
+            <span class="status-pill" id="sessionLevel">EASY</span>
+            <span class="session-tag" id="sessionTag"></span>
+          </div>
+        </div>
+
+        <div class="session-grid">
+          <aside class="timer-panel" aria-label="Timer">
+            <div class="timer-ring" id="timerRing" style="--p: 1">
+              <div class="timer-inner">
+                <span class="timer-value" id="timerValue">01:00</span>
+                <span class="timer-label" id="timerLabel">PREPARATION</span>
+              </div>
+            </div>
+            <p class="phase-hint" id="phaseHint">The question will appear when you begin.</p>
+            <p class="prompt-state">Question: <strong id="promptStateText">Waiting</strong></p>
+          </aside>
+
+          <div class="stage">
+            <section class="card ready-card" id="readyCard">
+              <span class="small-label">One question · one take</span>
+              <h2 id="readyTitle">Your question is ready.</h2>
+              <p class="ready-copy">You will see one question for sixty seconds. Then it disappears, a three-second countdown begins, and the two-minute recording starts automatically.</p>
+              <button class="button button-primary" type="button" id="beginPrep">Enable microphone &amp; begin <span aria-hidden="true">→</span></button>
+              <p class="support-note" id="speechSupportNote">Live transcription is handled by your browser. Chrome or Edge is recommended.</p>
+              <p class="small-note">Your recording is kept in this browser tab. It is not uploaded to this site.</p>
+            </section>
+
+            <section class="card question-card" id="questionCard" hidden>
+              <div class="question-meta">
+                <span id="questionKicker">QUESTION 001 · EASY</span>
+                <span>The question will disappear at 00:00</span>
+              </div>
+              <p class="question-text" id="questionText"></p>
+              <span class="question-tag" id="questionTag"></span>
+            </section>
+
+            <section class="card center-card" id="transitionCard" hidden aria-live="polite">
+              <span class="small-label">Preparation complete</span>
+              <div class="transition-count" id="transitionCount">3</div>
+              <h2>Get ready to record.</h2>
+              <p>Recording begins when the count reaches zero.</p>
+            </section>
+
+            <section class="card recording-card" id="recordingCard" hidden>
+              <div class="recording-head">
+                <span class="recording-state"><i class="record-dot"></i> Recording</span>
+                <span class="recording-timer" id="recordingTimer">02:00</span>
+              </div>
+              <div class="waveform" id="waveform" aria-hidden="true"></div>
+              <div class="transcript-head">
+                <span class="small-label">Live transcript</span>
+                <span class="transcript-status" id="transcriptStatus">Listening…</span>
+              </div>
+              <div class="live-transcript" id="liveTranscript" aria-live="polite"></div>
+              <p class="recording-note">Pauses and thinking sounds such as “um” and “ah” are recorded. Do not read from a script.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="view" id="viewResults" hidden>
+      <div class="container results-container">
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Session complete</p>
+            <h1>IELTS-style feedback</h1>
+            <p class="result-meta" id="resultQuestionMeta"></p>
+          </div>
+          <div class="overall-card">
+            <div class="score-ring" id="overallRing" style="--p: 0">
+              <span id="overallScore">0.0</span>
+            </div>
+            <div class="overall-copy">
+              <span class="small-label">Overall band estimate</span>
+              <strong id="overallLabel">—</strong>
+              <small>Average of four criteria, rounded to 0.5</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary">
+          <p id="summaryText"></p>
+          <div class="summary-metrics" id="summaryMetrics"></div>
+        </div>
+
+        <div class="dimension-grid" id="dimensionGrid"></div>
+
+        <div class="result-columns">
+          <section class="card transcript-card" aria-labelledby="transcriptTitle">
+            <div class="card-head">
+              <div>
+                <span class="small-label">What you said</span>
+                <h2 id="transcriptTitle">Transcript</h2>
+              </div>
+              <button class="small-button" type="button" id="editTranscript">Edit</button>
+            </div>
+            <div class="transcript-display" id="transcriptDisplay"></div>
+            <div class="transcript-edit" id="transcriptEdit" hidden>
+              <textarea id="transcriptInput" rows="8" spellcheck="true" aria-label="Transcript text"></textarea>
+              <div class="edit-actions">
+                <button class="button button-primary button-small" type="button" id="rescoreTranscript">Apply &amp; re-score</button>
+                <button class="text-button" type="button" id="cancelEdit">Cancel</button>
+              </div>
+              <p class="small-note">Correct recognition errors if needed. If the transcription missed “um” or “ah”, add them before re-scoring.</p>
+            </div>
+            <p class="small-note">Automated transcription may miss word endings, punctuation, proper nouns and thinking sounds. Listen back to check.</p>
+          </section>
+
+          <aside class="card audio-card" aria-labelledby="audioTitle">
+            <div class="card-head">
+              <div>
+                <span class="small-label">Your take</span>
+                <h2 id="audioTitle">Recording</h2>
+              </div>
+              <span class="audio-duration" id="audioDuration">00:00</span>
+            </div>
+            <div class="audio-shell"><audio id="audioPlayer" controls preload="metadata"></audio></div>
+            <a class="button button-primary download-button" id="downloadAudio" href="#" download><span aria-hidden="true">↓</span> Download audio</a>
+            <p class="audio-meta" id="audioMeta">Recording stays in this browser tab.</p>
+            <p class="small-note">Listen once for ideas, once for fluency. Thinking sounds are part of the recording; they are not removed.</p>
+          </aside>
+        </div>
+
+        <details class="card reference-card" id="referenceCard">
+          <summary>
+            <span><span class="small-label">After the take</span><strong>Reference points &amp; model answer</strong></span>
+            <span class="summary-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="reference-body">
+            <div>
+              <h3>Question</h3>
+              <p class="reference-question" id="referenceQuestion"></p>
+              <h3>Answer skeleton</h3>
+              <ul class="reference-points" id="referencePoints"></ul>
+            </div>
+            <div>
+              <h3>Model answer</h3>
+              <div class="model-answer" id="modelAnswer"></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="result-actions">
+          <button class="button button-primary" type="button" id="nextQuestion">New question <span aria-hidden="true">→</span></button>
+          <button class="button button-secondary" type="button" id="retryQuestion">Try this question again</button>
+          <button class="text-button" type="button" id="changeLevel">Change difficulty</button>
+        </div>
+
+        <p class="disclaimer">This is a practice estimate, not an official IELTS or HKU score. Overall band is the equal average of the four IELTS criteria, rounded to the nearest 0.5. Topic coverage is shown as a diagnostic, not a scored criterion. Pronunciation is judged for clarity and intelligibility, not for accent.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Oral Practice · unofficial preparation tool</span>
+    <span>The recording stays in this tab. Live transcription is handled by your browser’s speech service.</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="questions.js"></script>
+  <script src="scoring.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
